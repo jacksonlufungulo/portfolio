@@ -30,7 +30,7 @@ export function Footer() {
             <p className="max-w-xs text-sm text-muted">
               {siteConfig.description}
             </p>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {socials.map((s) => (
                 <a
                   key={s.label}
@@ -50,14 +50,14 @@ export function Footer() {
           <div>
             <h4 className="mb-4 font-display font-semibold">Quick Links</h4>
             <ul className="flex flex-col gap-2">
-              {navLinks.slice(0, 6).map((link) => (
-                <li key={link.href}>
-                  <button
-                    onClick={() => scrollTo(link.href)}
+              {navLinks.map((link, index) => (
+                <li key={index}>
+                  <a
+                    href={link.href}
                     className="text-sm text-muted transition-colors hover:text-primary"
                   >
                     {link.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>

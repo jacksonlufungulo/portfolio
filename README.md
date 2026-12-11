@@ -42,30 +42,28 @@ npm start        # serve production build
 
 ## 🛠️ Editing content from the UI (no code)
 
-Go to **`/admin`** to manage every section from the browser — no code editing.
+Go to **`/admin`** to manage the portfolio from the browser.
 
 1. Visit `http://localhost:3000/admin`
 2. Log in with your password (env var `ADMIN_PASSWORD`, default `admin` for local dev)
-3. Edit any section (General, Navigation, Social, Hero, About, Services, Skills,
-   Portfolio, Experience, Testimonials, Blog) — add/remove/reorder items
-4. Click **Save**, then refresh the homepage
+3. Use **Portfolio** to add, edit, reorder, or remove projects and their links.
+   Turn on **Show project on portfolio** when a project is ready.
+   Use **Social Links**, **Navigation**, **General**, and **Section text** for
+   profile details, contact links, and page headings.
+4. Click **Publish changes**, then refresh the homepage.
 
-**Images:** every image field (hero, about, project, blog, testimonial photos)
-supports **drag-and-drop / click-to-upload** as well as pasting a URL. Uploaded
-files are saved to `public/uploads/` via the protected `POST /api/upload`
-endpoint (JPG/PNG/WEBP/GIF/SVG, max 8 MB).
+Image fields and the CV field accept file uploads or hosted URLs. Locally,
+uploaded media is stored in `content/uploads/` and becomes available without
+restarting the server.
 
 How it works:
 
-- Edits are saved to **`content/site-content.json`** via `PUT /api/content`
-  (password-protected). The homepage reads this file at request time, so changes
-  appear after a refresh — no rebuild required.
-- If that file doesn't exist yet, the site falls back to the defaults in `lib/data.ts`.
+- Local edits are saved to **`content/site-content.local.json`**. The site reads
+  that file on each request and falls back to the committed seed in
+  `content/site-content.json`.
 - **Set a real password** before deploying: copy `.env.example` → `.env.local`
   and change `ADMIN_PASSWORD`.
-- **Storage is automatic per environment:** locally, content saves to
-  `content/site-content.json` and uploads to `public/uploads/`. On Vercel (where
-  the filesystem is read-only) both content and uploads are stored in **Vercel
+- **Storage is automatic per environment.** On Vercel both content and uploads are stored in **Vercel
   Blob** — no code changes needed, it switches based on `BLOB_READ_WRITE_TOKEN`.
   See **Deploy to Vercel** below.
 
@@ -156,11 +154,11 @@ components/
   hooks/            # typing effect
 lib/
   data.ts           # content schema + default (seed) content
-  content-store.ts  # read/write content/site-content.json (server only)
+  content-store.ts  # read/write the local or Blob content store
   icons.tsx         # string-name → Lucide icon registry
   utils.ts          # cn() helper
 content/
-  site-content.json # created on first save from the admin UI
+  site-content.json # committed initial content
 ```
 
 ## 🔌 Production notes

@@ -27,6 +27,7 @@ import {
   Youtube,
   Dribbble,
   Mail,
+  MessageCircle,
   Twitch,
   Figma,
   type LucideIcon,
@@ -65,6 +66,7 @@ export const iconMap: Record<string, LucideIcon> = {
   Youtube,
   Dribbble,
   Mail,
+  MessageCircle,
   Twitch,
   Figma,
 };
@@ -107,6 +109,7 @@ export const socialIconNames = [
   "Twitch",
   "Figma",
   "Mail",
+  "MessageCircle",
   "Globe",
 ];
 

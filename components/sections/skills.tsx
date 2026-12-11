@@ -34,18 +34,14 @@ function SkillBar({
 }
 
 export function Skills() {
-  const { skillGroups } = useContent();
+  const { skillGroups, sectionCopy } = useContent();
+  if (!skillGroups.length) return null;
   return (
     <section id="skills" className="section-padding relative">
       <div className="container">
         <SectionHeading
           eyebrow="Skills"
-          title={
-            <>
-              My <span className="text-gradient">technical toolkit</span>
-            </>
-          }
-          description="A blend of design craft and engineering depth, refined across dozens of real projects."
+          title={sectionCopy.skillsTitle}
         />
 
         <div className="grid gap-6 lg:grid-cols-3">

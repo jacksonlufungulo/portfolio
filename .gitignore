@@ -36,3 +36,7 @@ next-env.d.ts
 # local dev logs
 .dev*.txt
 .serverlog.txt
+
+# Local admin content and media
+/content/site-content.local.json*
+/content/uploads/

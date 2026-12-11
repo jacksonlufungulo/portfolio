@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { MotionConfig } from "framer-motion";
 import { defaultContent, type SiteContent } from "@/lib/data";
 
 const ContentContext = React.createContext<SiteContent>(defaultContent);
@@ -14,7 +15,7 @@ export function ContentProvider({
 }) {
   return (
     <ContentContext.Provider value={initial}>
-      {children}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </ContentContext.Provider>
   );
 }

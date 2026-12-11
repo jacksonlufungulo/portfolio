@@ -13,19 +13,34 @@ export function ImageUpload({
   value,
   onChange,
   hint,
+  kind = "image",
 }: {
   label: string;
   value: string;
   onChange: (url: string) => void;
   hint?: string;
+  kind?: "image" | "pdf";
 }) {
   const [uploading, setUploading] = React.useState(false);
   const [error, setError] = React.useState("");
   const [dragging, setDragging] = React.useState(false);
   const inputRef = React.useRef<HTMLInputElement>(null);
+  const latestChange = React.useRef(onChange);
+  const request = React.useRef<AbortController | null>(null);
+  React.useEffect(() => { latestChange.current = onChange; }, [onChange]);
+  React.useEffect(() => () => request.current?.abort(), []);
+
+  const pdf = kind === "pdf";
 
   const upload = async (file: File) => {
+    if (request.current) return;
     setError("");
+    if (pdf ? file.type !== "application/pdf" : !file.type.startsWith("image/")) {
+      setError(pdf ? "Choose a PDF file." : "Choose an image file.");
+      return;
+    }
+    const controller = new AbortController();
+    request.current = controller;
     setUploading(true);
     try {
       const fd = new FormData();
@@ -34,6 +49,7 @@ export function ImageUpload({
         method: "POST",
         headers: { "x-admin-password": sessionStorage.getItem(PW_KEY) ?? "" },
         body: fd,
+        signal: controller.signal,
       });
       const data = (await res.json().catch(() => ({}))) as {
         url?: string;
@@ -43,11 +59,12 @@ export function ImageUpload({
         setError(data.error ?? "Upload failed.");
         return;
       }
-      onChange(data.url);
+      if (!controller.signal.aborted) latestChange.current(data.url);
     } catch {
-      setError("Network error during upload.");
+      if (!controller.signal.aborted) setError("Network error during upload.");
     } finally {
-      setUploading(false);
+      request.current = null;
+      if (!controller.signal.aborted) setUploading(false);
     }
   };
 
@@ -62,7 +79,6 @@ export function ImageUpload({
     <Field label={label} hint={hint}>
       <div className="flex flex-col gap-2">
         <div
-          onClick={() => inputRef.current?.click()}
           onDragOver={(e) => {
             e.preventDefault();
             setDragging(true);
@@ -70,13 +86,13 @@ export function ImageUpload({
           onDragLeave={() => setDragging(false)}
           onDrop={onDrop}
           className={cn(
-            "relative flex min-h-[8rem] cursor-pointer items-center gap-4 overflow-hidden rounded-xl border border-dashed p-3 transition-colors",
+            "relative flex min-h-[8rem] items-center gap-4 overflow-hidden rounded-xl border border-dashed p-3 transition-colors",
             dragging
               ? "border-primary bg-primary/10"
               : "border-border bg-background/60 hover:border-primary/60"
           )}
         >
-          {value ? (
+          {value && !pdf ? (
             <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg border border-border bg-card">
               {/* Plain img: tolerant of partial/invalid URLs while typing. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -100,11 +116,19 @@ export function ImageUpload({
             ) : (
               <>
                 <p className="font-medium text-foreground/90">
-                  Drag &amp; drop an image
+                  Drag &amp; drop {pdf ? "a PDF" : "an image"}
                 </p>
                 <p className="text-xs text-muted">
-                  or click to browse · JPG, PNG, WEBP, GIF, SVG · max 8 MB
+                  {pdf ? "PDF" : "JPG, PNG, WEBP, GIF, AVIF or SVG"}
                 </p>
+                <button
+                  type="button"
+                  onClick={() => inputRef.current?.click()}
+                  aria-label={`Choose file for ${label}`}
+                  className="mt-1 text-xs font-medium text-primary underline"
+                >
+                  Browse files
+                </button>
                 {value && (
                   <p className="mt-1 truncate text-xs text-muted">{value}</p>
                 )}
@@ -119,7 +143,7 @@ export function ImageUpload({
                 e.stopPropagation();
                 onChange("");
               }}
-              aria-label="Remove image"
+              aria-label={pdf ? "Remove PDF" : "Remove image"}
               className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-background/80 text-muted transition-colors hover:bg-accent hover:text-white"
             >
               <X className="h-4 w-4" />
@@ -129,7 +153,7 @@ export function ImageUpload({
           <input
             ref={inputRef}
             type="file"
-            accept="image/*"
+            accept={pdf ? "application/pdf,.pdf" : "image/*"}
             className="hidden"
             onChange={(e) => {
               const file = e.target.files?.[0];
@@ -148,8 +172,9 @@ export function ImageUpload({
         {/* Manual URL fallback */}
         <input
           value={value}
+          aria-label={`${label} URL`}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="…or paste an image URL"
+          placeholder={pdf ? "…or paste a PDF URL" : "…or paste an image URL"}
           className="w-full rounded-lg border border-border bg-background/60 px-3 py-2 text-xs text-foreground outline-none placeholder:text-muted/50 focus:border-primary focus:ring-1 focus:ring-primary"
         />
       </div>

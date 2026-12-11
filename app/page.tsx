@@ -1,9 +1,6 @@
 import { Navbar } from "@/components/global/navbar";
 import { Footer } from "@/components/global/footer";
-import { LoadingScreen } from "@/components/global/loading-screen";
-import { ParticlesBackground } from "@/components/global/particles-background";
-import { ScrollProgress } from "@/components/global/scroll-progress";
-import { BackToTop } from "@/components/global/back-to-top";
+import "./editorial.css";
 
 import { Hero } from "@/components/sections/hero";
 import { About } from "@/components/sections/about";
@@ -13,15 +10,16 @@ import { Portfolio } from "@/components/sections/portfolio";
 import { Experience } from "@/components/sections/experience";
 import { Testimonials } from "@/components/sections/testimonials";
 import { Contact } from "@/components/sections/contact";
+import { Blog } from "@/components/sections/blog";
 
 import { ContentProvider } from "@/components/providers/content-provider";
-import { getContent } from "@/lib/content-store";
+import { getContent, publicContent } from "@/lib/content-store";
 
 // Read content at request time so admin edits show up without a rebuild.
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const content = await getContent();
+  const content = publicContent(await getContent());
   const { siteConfig } = content;
 
   const jsonLd = {
@@ -42,24 +40,24 @@ export default async function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <LoadingScreen />
-      <ParticlesBackground />
-      <ScrollProgress />
-      <Navbar />
+      <div className="editorial">
+        <a className="editorial-skip" href="#main-content">Skip to content</a>
+        <Navbar />
 
-      <main>
-        <Hero />
-        <About />
-        <Services />
-        <Skills />
-        <Portfolio />
-        <Experience />
-        <Testimonials />
-        <Contact />
-      </main>
+        <main id="main-content" tabIndex={-1}>
+          <Hero />
+          <Portfolio />
+          <About />
+          <Services />
+          <Skills />
+          <Experience />
+          <Testimonials />
+          <Blog />
+          <Contact />
+        </main>
 
-      <Footer />
-      <BackToTop />
+        <Footer />
+      </div>
     </ContentProvider>
   );
 }

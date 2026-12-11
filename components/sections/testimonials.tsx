@@ -6,40 +6,38 @@ import Image from "next/image";
 import { Star, Quote, ChevronLeft, ChevronRight } from "lucide-react";
 import { useContent } from "@/components/providers/content-provider";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { imageSource } from "@/lib/utils";
 
 export function Testimonials() {
-  const { testimonials } = useContent();
+  const { testimonials, sectionCopy } = useContent();
   const [index, setIndex] = React.useState(0);
   const [paused, setPaused] = React.useState(false);
 
   const go = React.useCallback(
     (dir: number) =>
       setIndex((i) => (i + dir + testimonials.length) % testimonials.length),
-    []
+    [testimonials.length]
   );
 
   // Auto-rotate.
   React.useEffect(() => {
-    if (paused) return;
+    if (paused || testimonials.length < 2) return;
     const t = setInterval(() => go(1), 5000);
     return () => clearInterval(t);
-  }, [paused, go]);
+  }, [paused, go, testimonials.length]);
 
   // Guard against empty content (e.g. all testimonials removed via /admin) so
   // the section never throws during SSR — just render nothing instead.
   if (testimonials.length === 0) return null;
   const current = testimonials[index % testimonials.length] ?? testimonials[0];
+  const avatar = imageSource(current.avatar);
 
   return (
     <section id="testimonials" className="section-padding relative">
       <div className="container">
         <SectionHeading
           eyebrow="Testimonials"
-          title={
-            <>
-              What <span className="text-gradient">clients say</span>
-            </>
-          }
+          title={sectionCopy.testimonialsTitle}
         />
 
         <div
@@ -73,15 +71,15 @@ export function Testimonials() {
                 </p>
 
                 <div className="flex items-center gap-4">
-                  <div className="relative h-14 w-14 overflow-hidden rounded-full ring-2 ring-primary/40">
+                  {avatar && <div className="relative h-14 w-14 overflow-hidden rounded-full ring-2 ring-primary/40">
                     <Image
-                      src={current.avatar}
+                      src={avatar}
                       alt={current.name}
                       fill
                       sizes="56px"
                       className="object-cover"
                     />
-                  </div>
+                  </div>}
                   <div className="text-left">
                     <p className="font-display font-semibold">{current.name}</p>
                     <p className="text-sm text-muted">{current.company}</p>
