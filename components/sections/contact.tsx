@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
 import {
   Mail,
   Phone,
@@ -13,37 +12,26 @@ import {
 } from "lucide-react";
 import { useContent } from "@/components/providers/content-provider";
 import { Icon } from "@/lib/icons";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/animations/reveal";
-import { Button } from "@/components/ui/button";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 export function Contact() {
-  const { siteConfig, socials } = useContent();
+  const { siteConfig, socials, sectionCopy } = useContent();
   const [status, setStatus] = React.useState<Status>("idle");
+  const endpoint = siteConfig.formspreeEndpoint.trim();
 
   const contactInfo = [
     { icon: Mail, label: "Email", value: siteConfig.email, href: `mailto:${siteConfig.email}` },
     { icon: Phone, label: "Phone", value: siteConfig.phone, href: `tel:${siteConfig.phone.replace(/[^+\d]/g, "")}` },
     { icon: MapPin, label: "Location", value: siteConfig.location, href: null },
-  ];
+  ].filter(({ value }) => value.trim());
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!endpoint) return;
     const form = e.currentTarget;
     setStatus("sending");
-
-    const endpoint = siteConfig.formspreeEndpoint?.trim();
-
-    // No endpoint configured yet → simulate a send so the form isn't dead in dev.
-    if (!endpoint) {
-      await new Promise((r) => setTimeout(r, 1200));
-      setStatus("sent");
-      form.reset();
-      setTimeout(() => setStatus("idle"), 4000);
-      return;
-    }
 
     try {
       const res = await fetch(endpoint, {
@@ -62,22 +50,16 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="section-padding relative">
-      <div className="container">
-        <SectionHeading
-          eyebrow="Contact"
-          title={
-            <>
-              Let&apos;s build something{" "}
-              <span className="text-gradient">great</span>
-            </>
-          }
-          description="Have a project in mind or just want to say hi? My inbox is always open."
-        />
+    <section id="contact" className="editorial-contact section-padding" aria-labelledby="contact-title">
+      <div className="editorial-container">
+        <header className="editorial-contact-heading">
+          <h2 id="contact-title" className="editorial-display-heading">{sectionCopy.contactTitle}</h2>
+          {sectionCopy.contactIntro && <p>{sectionCopy.contactIntro}</p>}
+        </header>
 
-        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           {/* left: info */}
-          <Reveal direction="right" className="flex flex-col gap-6">
+          <Reveal direction="right" className="flex min-w-0 flex-col gap-6">
             <div className="flex flex-col gap-4">
               {contactInfo.map((item) => {
                 const inner = (
@@ -112,7 +94,7 @@ export function Contact() {
               <p className="text-sm font-medium">
                 {siteConfig.available
                   ? "Currently available for new projects"
-                  : "Booked — join the waitlist"}
+                  : "Currently booked"}
               </p>
             </div>
 
@@ -132,26 +114,10 @@ export function Contact() {
               ))}
             </div>
 
-            {/* map */}
-            <div className="card-glow glass relative h-44 overflow-hidden rounded-2xl">
-              <iframe
-                title="Location map"
-                src="https://www.google.com/maps?q=Copperbelt%20Province%2C%20Zambia&z=8&output=embed"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="absolute inset-0 h-full w-full grayscale-[0.2] [color-scheme:light]"
-                style={{ border: 0 }}
-                allowFullScreen
-              />
-              <div className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-background/80 px-3 py-1.5 text-xs font-medium backdrop-blur">
-                <MapPin className="h-3.5 w-3.5 text-primary" />
-                {siteConfig.location}
-              </div>
-            </div>
           </Reveal>
 
           {/* right: form */}
-          <Reveal className="card-glow glass rounded-3xl p-6 md:p-8">
+          {endpoint && <Reveal className="card-glow glass min-w-0 rounded-3xl p-6 md:p-8">
             <form onSubmit={onSubmit} className="flex flex-col gap-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label="Name" name="name" placeholder="Jane Doe" />
@@ -173,16 +139,14 @@ export function Contact() {
                   required
                   rows={5}
                   placeholder="Tell me about your project..."
-                  className="resize-none rounded-xl border border-border bg-background/40 px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted/60 focus:border-primary focus:ring-1 focus:ring-primary"
+                  className="min-w-0 resize-none rounded-xl border border-border bg-background/40 px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted/60 focus:border-primary focus:ring-1 focus:ring-primary"
                 />
               </div>
 
-              <Button
+              <button
                 type="submit"
-                variant="gradient"
-                size="lg"
                 disabled={status === "sending" || status === "sent"}
-                className="w-full sm:w-auto"
+                className="editorial-action editorial-send"
               >
                 {status === "sending" && (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -194,7 +158,7 @@ export function Contact() {
                 {status === "sending" && "Sending..."}
                 {status === "sent" && "Message Sent!"}
                 {status === "error" && "Try Again"}
-              </Button>
+              </button>
 
               {status === "error" && (
                 <p className="flex items-center gap-2 text-sm text-accent">
@@ -203,7 +167,7 @@ export function Contact() {
                 </p>
               )}
             </form>
-          </Reveal>
+          </Reveal>}
         </div>
       </div>
     </section>
@@ -232,7 +196,7 @@ function Field({
         type={type}
         required
         placeholder={placeholder}
-        className="rounded-xl border border-border bg-background/40 px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted/60 focus:border-primary focus:ring-1 focus:ring-primary"
+        className="min-w-0 rounded-xl border border-border bg-background/40 px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted/60 focus:border-primary focus:ring-1 focus:ring-primary"
       />
     </div>
   );

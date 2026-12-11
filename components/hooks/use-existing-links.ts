@@ -17,7 +17,7 @@ export function useExistingLinks(links: NavLink[]): NavLink[] {
   React.useEffect(() => {
     setVisible(
       links.filter((l) =>
-        l.href.startsWith("#") ? !!document.querySelector(l.href) : true
+        l.href.startsWith("#") ? Boolean(document.getElementById(l.href.slice(1))) : true
       )
     );
   }, [links]);

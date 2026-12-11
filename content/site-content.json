@@ -2,11 +2,11 @@
   "siteConfig": {
     "name": "Jackson Lufungulo",
     "shortName": "Jackson",
-    "role": "Creative Designer, Software Developer & Freelancer",
-    "description": "Create impactful digital experiences through design, development, and innovation.",
+    "role": "Software Engineer & Technology Solutions Provider",
+    "description": "From Zambia's Copperbelt, I build software that helps businesses and institutions automate everyday work, connect their systems, and make better use of their data.",
     "email": "jasonlufungulo3@gmail.com",
     "phone": "+26 0777 281 532",
-    "location": "Copperbelt, ZM · Remote Worldwide",
+    "location": "Copperbelt, Zambia · Available worldwide",
     "available": true,
     "url": "https://jacksonlufungulo.dev",
     "heroImage": "/uploads/yuppy-1781982266973.png",
@@ -40,10 +40,6 @@
       "href": "#experience"
     },
     {
-      "label": "Testimonials",
-      "href": "#testimonials"
-    },
-    {
       "label": "Contact",
       "href": "#contact"
     }
@@ -51,7 +47,7 @@
   "socials": [
     {
       "label": "GitHub",
-      "href": "https://github.com",
+      "href": "https://github.com/jacksonlufungulo",
       "icon": "Github"
     },
     {
@@ -63,114 +59,76 @@
       "label": "Facebook",
       "href": "https://web.facebook.com/profile.php?id=61579035239921&__tn__=-UC*F",
       "icon": "Facebook"
-    },
-    {
-      "label": "Instagram",
-      "href": "https://instagram.com",
-      "icon": "Instagram"
     }
   ],
-  "heroTitles": [
-    "Graphic Designer",
-    "UI/UX Designer",
-    "Full Stack Developer",
-    "Freelancer",
-    "Creative Thinker"
-  ],
-  "stats": [
-    {
-      "label": "Projects Completed",
-      "value": 50,
-      "suffix": "+"
-    },
-    {
-      "label": "Clients Served",
-      "value": 20,
-      "suffix": "+"
-    },
-    {
-      "label": "Years Experience",
-      "value": 3,
-      "suffix": "+"
-    }
-  ],
+  "heroTitles": [],
+  "stats": [],
   "bio": [
-    "I'm a multidisciplinary creative who lives at the intersection of design and engineering. From crafting brand identities to shipping full-stack applications, I turn ambitious ideas into polished digital products.",
-    "Over the past few years I've partnered with startups, and agencies— blending an eye for aesthetics with the rigor of clean, performant code. Currently available for freelance projects and collaborations."
+    "I'm Jackson, a software engineer and technology entrepreneur with a background in Information Systems and Digital Business. I start by finding out where people lose time or where information gets stuck.",
+    "That approach has shaped the tools I build, from a university help desk and digital logbooks to payment integrations for Zambian businesses. At Draxford Technologies, I lead engineering and also support the teachers using Nzelu AI."
   ],
   "services": [
     {
-      "title": "Graphic Design",
-      "icon": "Palette",
-      "description": "Bold, memorable visuals that make brands stand out across every medium.",
+      "title": "Custom Software & Websites",
+      "icon": "Code2",
+      "description": "I build web applications and internal tools around the way your team works.",
       "features": [
-        "Branding",
-        "Posters",
-        "Flyers",
-        "Social Media Designs"
+        "Web applications",
+        "Responsive websites",
+        "Enterprise systems"
       ],
       "color": "primary"
     },
     {
-      "title": "UI/UX Design",
-      "icon": "PenTool",
-      "description": "Human-centered interfaces that are as delightful to use as they are to look at.",
+      "title": "AI & Workflow Automation",
+      "icon": "Zap",
+      "description": "I automate repetitive steps so people spend less time on paperwork and follow-ups.",
       "features": [
-        "Wireframing",
-        "Prototyping",
-        "Mobile Apps",
-        "Web Design"
+        "AI-assisted tools",
+        "Workflow automation",
+        "Document processing"
       ],
       "color": "secondary"
     },
     {
-      "title": "Web Development",
-      "icon": "Code2",
-      "description": "Fast, scalable, and accessible web apps built with modern frameworks.",
+      "title": "Data & Business Intelligence",
+      "icon": "Database",
+      "description": "I build dashboards and reports that make it easier to see what needs attention.",
       "features": [
-        "Frontend Development",
-        "Backend Development",
-        "Full Stack Applications"
+        "Dashboards",
+        "Analytics",
+        "Reporting"
       ],
       "color": "accent"
     },
     {
-      "title": "Freelancing Services",
-      "icon": "Briefcase",
-      "description": "End-to-end partnership from concept to launch — and the support after.",
+      "title": "API Integration & IT Consulting",
+      "icon": "Layers",
+      "description": "I connect the tools you already use and help you decide what to build next.",
       "features": [
-        "Client Projects",
-        "Consulting",
-        "Technical Support"
+        "Payment integration",
+        "Third-party APIs",
+        "Technical guidance"
       ],
       "color": "primary"
     }
   ],
   "skillGroups": [
     {
-      "category": "Design Skills",
+      "category": "Frontend",
       "skills": [
         {
-          "name": "Adobe Photoshop",
-          "level": 92
+          "name": "React",
+          "level": 94
         },
         {
-          "name": "Adobe Illustrator",
-          "level": 88
+          "name": "Next.js",
+          "level": 91
         },
         {
-          "name": "Figma",
-          "level": 95
-        },
-        {
-          "name": "Canva",
+          "name": "TypeScript",
           "level": 90
-        }
-      ]
-    },
-    {
-      "category": "Development Skills",
-      "skills": [
+        },
         {
           "name": "HTML",
           "level": 98
@@ -178,14 +136,15 @@
         {
           "name": "CSS",
           "level": 95
-        },
+        }
+      ]
+    },
+    {
+      "category": "Backend, Data & Databases",
+      "skills": [
         {
-          "name": "JavaScript",
-          "level": 93
-        },
-        {
-          "name": "TypeScript",
-          "level": 90
+          "name": "Node.js",
+          "level": 87
         },
         {
           "name": "PHP",
@@ -196,25 +155,13 @@
           "level": 82
         },
         {
-          "name": "React",
-          "level": 94
-        },
-        {
-          "name": "Next.js",
-          "level": 91
-        },
-        {
-          "name": "Node.js",
-          "level": 87
-        },
-        {
           "name": "MySQL",
           "level": 80
         }
       ]
     },
     {
-      "category": "Other Tools",
+      "category": "Development Tools",
       "skills": [
         {
           "name": "Git",
@@ -249,7 +196,7 @@
       "title": "Student Helpdesk",
       "category": "Web Development",
       "status": "Live",
-      "description": "A student support & ticketing platform for Mukuba University, Kitwe.",
+      "description": "One place for Mukuba University students in Kitwe to ask for help, track requests, and find answers.",
       "longDescription": "Mukuba Help Desk is a self-service support portal for students at Mukuba University in Kitwe, Zambia. Students raise and track support tickets, browse a knowledge base, and complete key academic workflows — graduation clearance, de-registration, and appeals — from a single dashboard, with real-time notifications and live chat support.",
       "image": "/uploads/helpdesk.png",
       "tech": [
@@ -266,7 +213,7 @@
       "title": "LogBook Pro",
       "category": "Web Development",
       "status": "Live",
-      "description": "A digital logbook system for students on industrial attachment.",
+      "description": "Students record their industrial attachments online, and supervisors can review entries as they go.",
       "longDescription": "LogBook Pro is a Digital Attachment Logbook System that replaces the paper logbook for students on industrial attachment. Students record daily entries, submit weekly summaries, and track attachment progress, while supervisors review, approve, or reject entries with feedback — all backed by analytics dashboards and an in-app messaging system.",
       "image": "/uploads/logbook-student-dashboard.png",
       "tech": [
@@ -283,7 +230,7 @@
       "title": "ZamPa",
       "category": "Web Development",
       "status": "Live",
-      "description": "A unified payment gateway built for Zambia.",
+      "description": "One payment gateway for Zambian businesses to accept mobile money and cards.",
       "longDescription": "ZamPa is a payment gateway that lets Zambian merchants accept payments through a single API — MTN MoMo, Airtel Money, Zamtel Kwacha, Visa/Mastercard and ZamPay. The merchant dashboard surfaces transaction volumes, settlements, API keys and webhooks, giving businesses one place to manage and reconcile every payment.",
       "image": "/uploads/zampa.png",
       "tech": [
@@ -298,64 +245,30 @@
   ],
   "experience": [
     {
-      "role": "Freelance Software Developer",
-      "period": "2023 — Present",
-      "summary": "Building full-stack web applications for clients across fintech, e-commerce, and SaaS.",
-      "points": [
-        "Shipped 15+ production apps with Next.js, TypeScript & Node.js",
-        "Maintained an average 98+ Lighthouse performance score",
-        "Led architecture and code reviews for distributed teams"
-      ]
+      "role": "Head of Engineering & Acting Customer Support",
+      "period": "Draxford Technologies",
+      "summary": "Lead engineering and handle customer support for Nzelu AI, which helps teachers with planning and documentation.",
+      "points": []
     },
     {
-      "role": "Graphic Designer",
-      "period": "2022 — Present",
-      "summary": "Crafting brand identities, marketing collateral, and social campaigns.",
-      "points": [
-        "Designed 30+ brand identities and visual systems",
-        "Increased client social engagement by up to 3x",
-        "Delivered print and digital assets for global campaigns"
-      ]
+      "role": "Independent Software Engineer",
+      "period": "Freelance & personal ventures",
+      "summary": "Build software for clients and my own ventures, including student support, digital logbooks, and payment tools.",
+      "points": []
     },
     {
-      "role": "Creative Designer",
-      "period": "2021 — Present",
-      "summary": "Concept-driven creative direction blending art and technology.",
-      "points": [
-        "Directed creative for product launches and pitch decks",
-        "Built reusable design systems adopted across teams"
-      ]
+      "role": "IT Intern",
+      "period": "September–October 2025",
+      "summary": "Kalulushi Municipal Council.",
+      "points": []
+    },
+    {
+      "role": "BSc Information Systems and Digital Business",
+      "period": "Education",
+      "summary": "Mukuba University · Merit",
+      "points": []
     }
   ],
-  "testimonials": [
-    {
-      "name": "Sarah Mitchell",
-      "company": "CEO, Brightwave Studio",
-      "avatar": "https://i.pravatar.cc/150?img=47",
-      "rating": 5,
-      "review": "Jackson transformed our vague ideas into a stunning product. The blend of design taste and engineering skill is rare — delivery was flawless and ahead of schedule."
-    },
-    {
-      "name": "David Chen",
-      "company": "Founder, Orbit Finance",
-      "avatar": "https://i.pravatar.cc/150?img=12",
-      "rating": 5,
-      "review": "Our banking app went from concept to App Store in record time. The attention to detail in both the UI and the codebase was extraordinary."
-    },
-    {
-      "name": "Amara Okafor",
-      "company": "Marketing Lead, Pulse Events",
-      "avatar": "https://i.pravatar.cc/150?img=32",
-      "rating": 5,
-      "review": "The festival campaign Jackson designed tripled our early-bird sales. Creative, reliable, and a genuine pleasure to collaborate with."
-    },
-    {
-      "name": "Liam Novak",
-      "company": "CTO, Vela Commerce",
-      "avatar": "https://i.pravatar.cc/150?img=15",
-      "rating": 5,
-      "review": "A 99 Lighthouse score on a complex storefront — Jackson cares about performance as much as pixels. Highly recommended."
-    }
-  ],
+  "testimonials": [],
   "blogPosts": []
 }

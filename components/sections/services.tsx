@@ -21,18 +21,15 @@ const iconHoverShadow = {
 } as const;
 
 export function Services() {
-  const { services } = useContent();
+  const { services, sectionCopy } = useContent();
+  if (!services.length) return null;
   return (
     <section id="services" className="section-padding relative">
       <div className="container">
         <SectionHeading
           eyebrow="Services"
-          title={
-            <>
-              What I can <span className="text-gradient">do for you</span>
-            </>
-          }
-          description="From a single logo to a full-stack product launch — flexible, end-to-end creative and technical services."
+          title={sectionCopy.servicesTitle}
+          description={sectionCopy.servicesIntro}
         />
 
         <StaggerContainer className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -69,17 +66,13 @@ export function Services() {
                 ))}
               </ul>
 
-              <button
-                onClick={() =>
-                  document
-                    .querySelector("#contact")
-                    ?.scrollIntoView({ behavior: "smooth" })
-                }
+              <a
+                href="#contact"
                 className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-semibold text-primary transition-all hover:gap-3"
               >
-                Learn More
-                <ArrowRight className="h-4 w-4" />
-              </button>
+                Discuss a project
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
             </motion.div>
           ))}
         </StaggerContainer>

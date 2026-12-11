@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
+import { isAdmin } from "@/lib/admin-auth";
 
 export const dynamic = "force-dynamic";
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? "admin";
 
 /** POST /api/admin/login — verify the admin password. */
 export async function POST(request: Request) {
@@ -14,7 +14,7 @@ export async function POST(request: Request) {
     /* ignore */
   }
 
-  if (password !== ADMIN_PASSWORD) {
+  if (!isAdmin(password)) {
     return NextResponse.json({ error: "Invalid password" }, { status: 401 });
   }
   return NextResponse.json({ ok: true });

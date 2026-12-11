@@ -34,13 +34,13 @@ export async function generateMetadata(): Promise<Metadata> {
   },
   description: siteConfig.description,
   keywords: [
-    "Creative Designer",
-    "Graphic Designer",
-    "Software Developer",
-    "Freelancer",
-    "UI/UX Designer",
-    "Full Stack Developer",
-    "Portfolio",
+    "Software Engineer",
+    "Technology Solutions Provider",
+    "Custom Software Development",
+    "Workflow Automation",
+    "Business Intelligence",
+    "API Integration",
+    "Zambia",
   ],
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
@@ -71,14 +71,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0A0A0A",
+  themeColor: "#f7f3e8",
   width: "device-width",
   initialScale: 1,
 };
 
 // Apply the persisted theme before paint to avoid a flash.
 const themeScript = `
-(function(){try{var t=localStorage.getItem('portfolio-theme');var d=document.documentElement;d.classList.remove('light','dark');d.classList.add(t==='light'?'light':'dark');}catch(e){document.documentElement.classList.add('dark');}})();
+(function(){try{var t=localStorage.getItem('portfolio-theme');var d=document.documentElement;d.classList.remove('light','dark');d.classList.add(t==='dark'?'dark':'light');}catch(e){document.documentElement.classList.add('light');}})();
 `;
 
 export default function RootLayout({

@@ -17,31 +17,37 @@ const ThemeContext = React.createContext<ThemeContextValue | undefined>(
 const STORAGE_KEY = "portfolio-theme";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = React.useState<Theme>("dark");
+  const [theme, setThemeState] = React.useState<Theme>("light");
 
   React.useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY) as Theme | null;
-    if (stored === "light" || stored === "dark") {
-      setThemeState(stored);
-    }
+    if (document.documentElement.classList.contains("dark")) setThemeState("dark");
   }, []);
 
   React.useEffect(() => {
+    document.documentElement.style.colorScheme =
+      document.documentElement.classList.contains("dark") ? "dark" : "light";
+  }, []);
+
+  const setTheme = React.useCallback((next: Theme) => {
     const root = document.documentElement;
     root.classList.remove("light", "dark");
-    root.classList.add(theme);
-    root.style.colorScheme = theme;
-    window.localStorage.setItem(STORAGE_KEY, theme);
-  }, [theme]);
+    root.classList.add(next);
+    root.style.colorScheme = next;
+    setThemeState(next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // The selected theme still applies when storage is disabled.
+    }
+  }, []);
 
   const value = React.useMemo<ThemeContextValue>(
     () => ({
       theme,
-      setTheme: setThemeState,
-      toggleTheme: () =>
-        setThemeState((t) => (t === "dark" ? "light" : "dark")),
+      setTheme,
+      toggleTheme: () => setTheme(theme === "dark" ? "light" : "dark"),
     }),
-    [theme]
+    [theme, setTheme]
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

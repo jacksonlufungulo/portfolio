@@ -150,6 +150,7 @@ export function ToggleField({
     <button
       type="button"
       onClick={() => onChange(!value)}
+      aria-pressed={value}
       className="flex items-center justify-between gap-3 rounded-lg border border-border bg-background/60 px-3 py-2.5 text-left"
     >
       <span className="text-sm font-medium text-foreground/90">{label}</span>
@@ -230,6 +231,7 @@ export function ArrayEditor<T>({
   makeNew,
   renderItem,
   itemLabel = (i) => `Item ${i + 1}`,
+  itemKey,
 }: {
   label: string;
   items: T[];
@@ -237,6 +239,7 @@ export function ArrayEditor<T>({
   makeNew: () => T;
   renderItem: (item: T, onItemChange: (next: T) => void, index: number) => React.ReactNode;
   itemLabel?: (index: number, item: T) => string;
+  itemKey?: (item: T) => string;
 }) {
   const update = (i: number, next: T) =>
     onChange(items.map((x, idx) => (idx === i ? next : x)));
@@ -255,6 +258,7 @@ export function ArrayEditor<T>({
         <h3 className="font-display text-lg font-semibold">{label}</h3>
         <button
           type="button"
+          aria-label={`Add to ${label}`}
           onClick={() => onChange([...items, makeNew()])}
           className="inline-flex items-center gap-1.5 rounded-lg bg-primary/10 px-3 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-primary/20"
         >
@@ -265,7 +269,7 @@ export function ArrayEditor<T>({
       <div className="flex flex-col gap-4">
         {items.map((item, i) => (
           <div
-            key={i}
+            key={itemKey?.(item) ?? i}
             className="rounded-xl border border-border bg-card/60 p-4"
           >
             <div className="mb-3 flex items-center justify-between">
@@ -275,6 +279,7 @@ export function ArrayEditor<T>({
               <div className="flex items-center gap-1">
                 <button
                   type="button"
+                  aria-label={`Move ${itemLabel(i, item)} up`}
                   onClick={() => move(i, -1)}
                   disabled={i === 0}
                   className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted transition-colors hover:text-foreground disabled:opacity-30"
@@ -283,6 +288,7 @@ export function ArrayEditor<T>({
                 </button>
                 <button
                   type="button"
+                  aria-label={`Move ${itemLabel(i, item)} down`}
                   onClick={() => move(i, 1)}
                   disabled={i === items.length - 1}
                   className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted transition-colors hover:text-foreground disabled:opacity-30"
@@ -291,6 +297,7 @@ export function ArrayEditor<T>({
                 </button>
                 <button
                   type="button"
+                  aria-label={`Remove ${itemLabel(i, item)}`}
                   onClick={() => remove(i)}
                   className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted transition-colors hover:border-accent hover:text-accent"
                 >

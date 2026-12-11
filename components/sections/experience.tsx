@@ -6,18 +6,13 @@ import { useContent } from "@/components/providers/content-provider";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 export function Experience() {
-  const { experience } = useContent();
+  const { experience, sectionCopy } = useContent();
+  if (!experience.length) return null;
   return (
     <section id="experience" className="section-padding relative">
       <div className="container">
         <SectionHeading
-          eyebrow="Experience"
-          title={
-            <>
-              My <span className="text-gradient">journey</span> so far
-            </>
-          }
-          description="Years of compounding craft across design and software."
+          title={sectionCopy.experienceTitle}
         />
 
         <div className="relative mx-auto max-w-3xl">
@@ -57,20 +52,22 @@ export function Experience() {
                     {item.role}
                   </h3>
                   <p className="mt-2 text-sm text-muted">{item.summary}</p>
-                  <ul
-                    className={`mt-4 flex flex-col gap-2 ${
-                      i % 2 === 0 ? "md:items-end" : ""
-                    }`}
-                  >
-                    {item.points.map((point) => (
-                      <li
-                        key={point}
-                        className="text-sm text-foreground/75 before:mr-2 before:text-primary before:content-['▸']"
-                      >
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
+                  {item.points.length > 0 && (
+                    <ul
+                      className={`mt-4 flex flex-col gap-2 ${
+                        i % 2 === 0 ? "md:items-end" : ""
+                      }`}
+                    >
+                      {item.points.map((point) => (
+                        <li
+                          key={point}
+                          className="text-sm text-foreground/75 before:mr-2 before:text-primary before:content-['▸']"
+                        >
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </motion.div>
             ))}
